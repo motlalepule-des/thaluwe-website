@@ -1,0 +1,14 @@
+{
+  "name": "thaluwe-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The public website at thaluwe.co.za",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:release": "node build.mjs --release",
+    "test": "node --test",
+    "serve": "node serve.mjs"
+  }
+}

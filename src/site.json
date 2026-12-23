@@ -1,0 +1,14 @@
+{
+  "origin": "https://thaluwe.co.za",
+  "signUp": "https://admin.thaluwe.co.za/sign-up",
+  "admin": "https://admin.thaluwe.co.za",
+  "till": "https://pos.thaluwe.co.za",
+  "email": "info@digitaledgesolutions.co.za",
+  "company": "Digital Edge Solutions (Pty) Ltd",
+  "registration": "2022/298764/07",
+  "address": "Sasolburg, Free State, 1949",
+  "price": "R100",
+  "periodDays": "30",
+  "trialDays": "30",
+  "graceDays": "7"
+}
