@@ -1,0 +1,2 @@
+# Unix line endings everywhere: the build reads page headers by line, on Windows too.
+* text=auto eol=lf
