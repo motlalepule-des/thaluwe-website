@@ -1,0 +1,84 @@
+# Deploy — Azure DevOps Pipelines
+#
+# Tests and builds the public website and puts it on its Static Web App (docs/deployment.md). Manual only.
+# It refuses while any page is still marked as a draft (npm run build:release).
+
+trigger: none
+pr: none
+
+lockBehavior: sequential
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Deploy
+    displayName: Deploy the website
+    jobs:
+      - deployment: deploy
+        displayName: Website
+        environment: prod
+        timeoutInMinutes: 20
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - task: UseNode@1
+                  displayName: Node 22
+                  inputs:
+                    version: 22.x
+
+                - bash: |
+                    set -euo pipefail
+                    npm test
+                    npm run build:release
+                  displayName: Test and build
+                  workingDirectory: $(Build.SourcesDirectory)
+
+                - task: AzureCLI@2
+                  displayName: The site (Static Web App)
+                  inputs:
+                    azureSubscription: thaluwe-azure-prod
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    workingDirectory: $(Build.SourcesDirectory)
+                    inlineScript: |
+                      set -euo pipefail
+                      origin="$(az deployment group create \
+                        --resource-group rg-thaluwe-prod-san \
+                        --name "website-$(Build.BuildId)" \
+                        --template-file infra/main.bicep \
+                        --parameters infra/env/prod.bicepparam \
+                        --query properties.outputs.origin.value --output tsv)"
+                      echo "Website: $origin"
+                      echo "##vso[task.setvariable variable=ORIGIN]${origin%/}"
+
+                # The deployment token is read and used in one step, never printed or kept in a variable.
+                - task: AzureCLI@2
+                  displayName: Put the pages on the site
+                  inputs:
+                    azureSubscription: thaluwe-azure-prod
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    workingDirectory: $(Build.SourcesDirectory)
+                    inlineScript: |
+                      set -euo pipefail
+                      token="$(az staticwebapp secrets list --name stapp-thaluwe-website-prod --resource-group rg-thaluwe-prod-san \
+                        --query properties.apiKey -o tsv)"
+                      echo "##vso[task.setsecret]$token"
+                      SWA_CLI_DEPLOYMENT_TOKEN="$token" npx --yes @azure/static-web-apps-cli@2.0.10 deploy ./dist --env production
+
+                - bash: |
+                    set -euo pipefail
+                    sleep 15
+                    for path in / /help /terms /privacy /robots.txt; do
+                      curl -sS --fail --max-time 20 -o /dev/null "$ORIGIN$path" \
+                        || { echo "##vso[task.logissue type=error]$ORIGIN$path does not answer"; exit 1; }
+                      echo "$path ok"
+                    done
+                    curl -sSI --max-time 20 "$ORIGIN/" | grep -qi '^content-security-policy:' \
+                      || { echo "##vso[task.logissue type=error]The security headers are missing"; exit 1; }
+                    echo "The website is at $ORIGIN"
+                  displayName: Check the pages answer

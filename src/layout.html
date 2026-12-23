@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thaluwe">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{origin}}/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thaluwe. Run the whole shop, not just the till">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f3d">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="wrap top">
+<a class="logo" href="/"><img src="/assets/logo.svg" alt="Thaluwe Commerce Platform, home" width="188" height="44"></a>
+<nav aria-label="Main">
+<a href="{{home}}#what">What it does</a>
+<a href="{{home}}#price">Price</a>
+<a href="/help"{{helpCurrent}}>Help</a>
+<a href="{{admin}}">Sign in</a>
+</nav>
+</header>
+
+<main id="main">
+{{main}}
+</main>
+
+<footer>
+<div class="wrap">
+<div class="foot-links">
+<img src="/assets/logo-white.svg" alt="Thaluwe Commerce Platform" width="239" height="64" loading="lazy">
+<nav aria-label="Footer"><a href="{{home}}#what">What it does</a><a href="{{home}}#price">Price</a><a href="/help">Help</a></nav>
+<nav aria-label="Your account"><a href="{{signUp}}">Sign up</a><a href="{{admin}}">Sign in</a><a href="{{till}}">Open the till</a></nav>
+<nav aria-label="Legal"><a href="/terms">Terms of use</a><a href="/privacy">Privacy notice</a></nav>
+</div>
+<p class="company">Thaluwe is a product of {{company}}, registration {{registration}}. {{address}}. <a href="mailto:{{email}}">{{email}}</a><br>Pictures show a demo shop with sample prices and figures.</p>
+</div>
+</footer>
+</body>
+</html>

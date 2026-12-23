@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test from 'node:test'
+import { build, readPages, render, site } from '../build.mjs'
+
+const out = join(mkdtempSync(join(tmpdir(), 'thaluwe-website-')), 'dist')
+const pages = build({ out })
+const html = Object.fromEntries(pages.map((page) => [page.name, readFileSync(join(out, page.name), 'utf8')]))
+const pageAt = (path) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`)
+
+test('every link, picture and jump within the site leads somewhere', () => {
+  for (const [name, text] of Object.entries(html)) {
+    for (const [, target] of text.matchAll(/(?:href|src|srcset)="([^"]*)"/g)) {
+      if (/^(https:|mailto:)/.test(target)) continue
+      const [path, id] = target.split('#')
+      if (path.startsWith('/assets/') || path === '/styles.css') {
+        assert.ok(existsSync(join(out, path)), `${name}: ${target} is missing`)
+        continue
+      }
+      const page = path === '' ? name : pageAt(path)
+      assert.ok(html[page], `${name}: ${target} is not a page`)
+      if (id) assert.ok(html[page].includes(`id="${id}"`), `${name}: ${target} has no such place`)
+    }
+  }
+})
+
+test('each page has one h1, its own title and a description that fits a search result', () => {
+  assert.equal(new Set(pages.map((page) => page.title)).size, pages.length)
+  for (const page of pages) {
+    assert.equal(html[page.name].match(/<h1/g)?.length, 1, page.name)
+    assert.ok(page.description.length <= 160, `${page.name}: ${page.description.length} characters`)
+  }
+})
+
+test('every picture says what it shows and keeps its place while it loads', () => {
+  for (const [name, text] of Object.entries(html)) {
+    for (const [img] of text.matchAll(/<img[^>]*>/g)) {
+      assert.match(img, /alt="[^"]+"/, `${name}: ${img}`)
+      assert.match(img, /width="\d+" height="\d+"/, `${name}: ${img}`)
+    }
+  }
+})
+
+test('no page carries script or inline style, which the content security policy blocks', () => {
+  for (const [name, text] of Object.entries(html)) assert.doesNotMatch(text, /<script|<style|\sstyle="|\son\w+="/, name)
+})
+
+test('only a draft may still hold a [TBC]', () => {
+  for (const page of pages) if (!page.draft) assert.doesNotMatch(html[page.name], /\[[A-Z][A-Z :]*/, page.name)
+})
+
+test('a draft says so, stays out of search and stops a release', () => {
+  const layout = readFileSync(new URL('../src/layout.html', import.meta.url), 'utf8')
+  const text = render({ path: '/x', title: 'x', description: 'x', body: 'x', draft: true }, layout)
+  assert.match(text, /not in force yet/)
+  assert.match(text, /noindex/)
+  if (readPages().some((page) => page.draft)) assert.throws(() => build({ release: true, out }), /Still a draft/)
+})
+
+test('the site map lists every finished page and nothing else', () => {
+  const map = readFileSync(join(out, 'sitemap.xml'), 'utf8')
+  for (const page of pages) {
+    assert.equal(map.includes(`<loc>${site.origin}${page.path}</loc>`), !page.draft && !page.hidden, page.name)
+  }
+})
+
+// Decided by the owner on 2026-12-23 (docs/pages.md), kept from slipping back in.
+test('the site shows no phone number and never mentions WhatsApp or wholesale', () => {
+  for (const [name, text] of Object.entries(html)) assert.doesNotMatch(text, /tel:|whatsapp|wholesale/i, name)
+})
+
+test('the home page downloads under 500 KB on a phone', () => {
+  const files = ['index.html', 'styles.css', 'assets/archivo.woff2', 'assets/logo.svg', 'assets/logo-white.svg',
+    'assets/home-till-phone.webp', 'assets/home-day-profit.webp', 'assets/favicon.png']
+  const total = files.reduce((sum, path) => sum + statSync(join(out, path)).size, 0)
+  assert.ok(total < 500_000, `${total} bytes`)
+  // WhatsApp leaves the picture out of a link's preview when the file is too big.
+  assert.ok(readdirSync(join(out, 'assets')).every((name) => statSync(join(out, 'assets', name)).size < 300_000))
+})
