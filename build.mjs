@@ -26,7 +26,13 @@ export function readPage(name) {
 export const readPages = () =>
   readdirSync(join(root, 'src/pages')).filter((name) => name.endsWith('.html')).sort().map(readPage)
 
-export function render(page, layout) {
+/** The footer's legal links, for the pages this build holds; no empty list when there are none. */
+const legalLinks = (pages) => {
+  const links = pages.filter((page) => page.legal).map((page) => `<a href="${page.path}">${page.legal}</a>`)
+  return links.length > 0 ? `<nav aria-label="Legal">${links.join('')}</nav>` : ''
+}
+
+export function render(page, layout, pages = [page]) {
   const values = { ...site }
   const draftNotice = page.draft
     ? '<p class="draft wrap">Draft for a legal check. This page is not in force yet.</p>'
@@ -39,24 +45,22 @@ export function render(page, layout) {
     robots: page.draft || page.hidden ? '<meta name="robots" content="noindex">' : '',
     // The menu's links to parts of the home page work from every page.
     home: page.path === '/' ? '' : '/',
+    legalLinks: legalLinks(pages),
     helpCurrent: page.path === '/help' ? ' aria-current="page"' : '',
     main: draftNotice + fill(page.body, values),
   })
 }
 
 export function build({ release = false, out = join(root, 'dist') } = {}) {
-  const pages = readPages()
-  const drafts = pages.filter((page) => page.draft)
-  if (release && drafts.length > 0) {
-    throw new Error(`Still a draft, so nothing can be released: ${drafts.map((page) => page.name).join(', ')}`)
-  }
+  // A release leaves drafts out, with the footer's links to them: a visitor never meets unapproved legal text.
+  const pages = readPages().filter((page) => !(release && page.draft))
   rmSync(out, { recursive: true, force: true })
   mkdirSync(out, { recursive: true })
   cpSync(join(root, 'src/assets'), join(out, 'assets'), { recursive: true })
   cpSync(join(root, 'src/styles.css'), join(out, 'styles.css'))
   cpSync(join(root, 'staticwebapp.config.json'), join(out, 'staticwebapp.config.json'))
   const layout = readFileSync(join(root, 'src/layout.html'), 'utf8')
-  for (const page of pages) writeFileSync(join(out, page.name), render(page, layout))
+  for (const page of pages) writeFileSync(join(out, page.name), render(page, layout, pages))
 
   const listed = pages.filter((page) => !page.draft && !page.hidden)
   writeFileSync(

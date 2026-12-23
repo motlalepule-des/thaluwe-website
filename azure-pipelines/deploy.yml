@@ -1,7 +1,7 @@
 # Deploy — Azure DevOps Pipelines
 #
 # Tests and builds the public website and puts it on its Static Web App (docs/deployment.md). Manual only.
-# It refuses while any page is still marked as a draft (npm run build:release).
+# Pages still marked as a draft are left out (npm run build:release).
 
 trigger: none
 pr: none
@@ -73,7 +73,7 @@ stages:
                 - bash: |
                     set -euo pipefail
                     sleep 15
-                    for path in / /help /terms /privacy /robots.txt; do
+                    for path in / /help /robots.txt; do
                       curl -sS --fail --max-time 20 -o /dev/null "$ORIGIN$path" \
                         || { echo "##vso[task.logissue type=error]$ORIGIN$path does not answer"; exit 1; }
                       echo "$path ok"

@@ -11,7 +11,8 @@ The website has no feature in the hub's catalogue yet, so its cases use the pref
 | WEB-UNIT-003 | Every picture has words and a fixed size |
 | WEB-UNIT-004 | No script and no inline style |
 | WEB-UNIT-005 | Only a draft may hold a `[TBC]` |
-| WEB-UNIT-006 | A draft says so, stays out of search and stops a release |
+| WEB-UNIT-006 | A draft says so and stays out of search |
+| WEB-UNIT-010 | A release holds no draft and no link to one |
 | WEB-UNIT-007 | The site map lists every finished page and nothing else |
 | WEB-UNIT-008 | No phone number, WhatsApp or wholesale |
 | WEB-UNIT-009 | The home page is under 500 KB on a phone |

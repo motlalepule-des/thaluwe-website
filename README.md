@@ -16,4 +16,4 @@ Needs Node 22 and nothing else: there are no packages to install. The site is pl
 - [docs/deployment.md](./docs/deployment.md): putting it online, step by step
 - [docs/testing](./docs/testing/README.md): test cases
 
-**Not online yet.** The terms and the privacy notice are drafts, and a release refuses while they are.
+The terms and the privacy notice are drafts. A release leaves them out, with the links to them, until they are final.

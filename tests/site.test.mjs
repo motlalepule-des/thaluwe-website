@@ -10,7 +10,7 @@ const pages = build({ out })
 const html = Object.fromEntries(pages.map((page) => [page.name, readFileSync(join(out, page.name), 'utf8')]))
 const pageAt = (path) => (path === '/' ? 'index.html' : `${path.slice(1)}.html`)
 
-test('every link, picture and jump within the site leads somewhere', () => {
+function checkLinks(html, out) {
   for (const [name, text] of Object.entries(html)) {
     for (const [, target] of text.matchAll(/(?:href|src|srcset)="([^"]*)"/g)) {
       if (/^(https:|mailto:)/.test(target)) continue
@@ -24,6 +24,17 @@ test('every link, picture and jump within the site leads somewhere', () => {
       if (id) assert.ok(html[page].includes(`id="${id}"`), `${name}: ${target} has no such place`)
     }
   }
+}
+
+test('every link, picture and jump within the site leads somewhere', () => checkLinks(html, out))
+
+test('a release holds no draft and no link to one', () => {
+  const live = join(mkdtempSync(join(tmpdir(), 'thaluwe-release-')), 'dist')
+  const released = build({ release: true, out: live })
+  for (const page of readPages()) assert.equal(existsSync(join(live, page.name)), !page.draft, page.name)
+  const text = Object.fromEntries(released.map((page) => [page.name, readFileSync(join(live, page.name), 'utf8')]))
+  checkLinks(text, live)
+  for (const [name, page] of Object.entries(text)) assert.doesNotMatch(page, /\[TBC|not in force yet/, name)
 })
 
 test('each page has one h1, its own title and a description that fits a search result', () => {
@@ -51,12 +62,11 @@ test('only a draft may still hold a [TBC]', () => {
   for (const page of pages) if (!page.draft) assert.doesNotMatch(html[page.name], /\[[A-Z][A-Z :]*/, page.name)
 })
 
-test('a draft says so, stays out of search and stops a release', () => {
+test('a draft says so and stays out of search', () => {
   const layout = readFileSync(new URL('../src/layout.html', import.meta.url), 'utf8')
   const text = render({ path: '/x', title: 'x', description: 'x', body: 'x', draft: true }, layout)
   assert.match(text, /not in force yet/)
   assert.match(text, /noindex/)
-  if (readPages().some((page) => page.draft)) assert.throws(() => build({ release: true, out }), /Still a draft/)
 })
 
 test('the site map lists every finished page and nothing else', () => {
