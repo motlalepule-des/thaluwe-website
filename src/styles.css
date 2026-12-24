@@ -90,6 +90,20 @@ h3.large { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: 
 .parts li { flex: 1 1 300px; padding-top: 20px; border-top: 2px solid var(--navy); }
 .parts p, .steps p { margin-top: 6px; max-width: 38ch; color: var(--muted); }
 
+/* Home: a kota and its stock */
+.kota { align-items: center; }
+.kota .lead { margin-top: 20px; font-weight: 500; }
+.gains { margin-top: 24px; }
+.gains li { padding: 14px 0; max-width: 54ch; border-top: 2px solid var(--navy); font-weight: 500; }
+.gains strong { display: block; font-size: 20px; font-weight: 700; }
+.count { padding: clamp(18px, 3vw, 32px); border-radius: 20px; background: #fff; }
+.count table { width: 100%; border-collapse: collapse; font-size: 17px; font-variant-numeric: tabular-nums; }
+.count caption { padding-bottom: 14px; text-align: left; font-size: 23px; font-weight: 700; }
+.count th, .count td { padding: 14px 0 14px 12px; border-top: 1px solid var(--line); text-align: right; }
+.count th:first-child { padding-left: 0; text-align: left; }
+.count thead th { padding-block: 8px; border: 0; color: var(--muted); font-size: 15px; font-weight: 550; }
+.count td:last-child { font-weight: 700; }
+
 /* Home: supplier, shop, shopper. The line between the cards is drawn by the card that follows it. */
 .network h2 { max-width: 16em; }
 .network .lead { margin: 18px 0 36px; }
@@ -177,6 +191,8 @@ footer a:hover { color: #fff; }
   .foot-links img { flex-basis: 100%; object-fit: contain; object-position: left; }
 }
 @media (max-width: 600px) {
+  .count table { font-size: 15px; }
+  .count th, .count td { padding-left: 8px; }
   .hero-picture .till { aspect-ratio: 39 / 50; object-fit: cover; object-position: top; }
   .hero-picture .day { left: 24px; right: 24px; bottom: 18px; width: auto; padding: 10px; }
 }

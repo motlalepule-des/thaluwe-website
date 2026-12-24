@@ -18,6 +18,7 @@ The design is [Thaluwe website design](https://claude.ai/artifact/UmrYQwMB26yn8j
 - Thaluwe is presented as a commerce platform, not just another POS.
 - Show enough of the till to sell it, and no more.
 - The supplier portal and the marketplace are "Coming soon". Wholesale stays off the site for now.
+- 24 December: the way a kota sale brings the stock down, and the stock count, is a selling point of its own on Home.
 - Contact is by email only. The address reads "Sasolburg, Free State, 1949".
 
 ## Where the facts come from
