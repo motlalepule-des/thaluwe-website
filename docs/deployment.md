@@ -19,7 +19,10 @@ fill in every `[TBC]`, remove the mark from both pages and release again.
 ## thaluwe.co.za, on the domain's own hosting
 
 `azure-pipelines/deploy-domain.yml` uploads the same pages to the web hosting that comes with the domain, over encrypted
-FTP. No web record of the domain changes. The Azure address stays as a place to look at a release first.
+FTP. No web record of the domain changes.
+
+`www.thaluwe.co.za` points at the Azure site, so there are two copies: run both pipelines for each release, or point
+`www` at the domain's hosting, which then sends visitors to `https://thaluwe.co.za`.
 
 ### Once
 
@@ -30,7 +33,7 @@ FTP. No web record of the domain changes. The Azure address stays as a place to 
 
    | Name | Value |
    |:--|:--|
-   | `FTP_HOST` | The FTP server. If the upload says the certificate does not match, use the server's own name from the panel, not `ftp.thaluwe.co.za` |
+   | `FTP_HOST` | `s60.registerdomain.net.za`, the name on the server's certificate. `ftp.thaluwe.co.za` is refused |
    | `FTP_USER` | The FTP account's name |
    | `FTP_PASSWORD` | Its password. Press the lock, so it is kept as a secret |
    | `FTP_FOLDER` | The folder as that account sees it: `/` for an account limited to the website folder, otherwise `public_html` |
@@ -39,7 +42,8 @@ FTP. No web record of the domain changes. The Azure address stays as a place to 
 
 ### Each release
 
-Run the pipeline and approve it. It tests, builds, uploads, then checks the live pages.
+Run the pipeline and approve it. It tests, builds, uploads, then compares every live file with the build. A
+file that arrived incomplete is sent once more.
 
 - It never deletes anything on the hosting. A page taken off the website must be deleted in the panel by hand.
 - It stops before uploading if the folder holds a `.htaccess` that this website did not write.

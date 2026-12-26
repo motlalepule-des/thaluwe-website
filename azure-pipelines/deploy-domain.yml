@@ -60,13 +60,19 @@ stages:
                   env:
                     FTP_PASSWORD: $(FTP_PASSWORD)
 
+                # A file cut short on the way is sent once more before the release fails.
                 - bash: |
                     set -euo pipefail
                     fail() { echo "##vso[task.logissue type=error]$1"; exit 1; }
                     live="$(curl -sS --fail --max-time 20 "$ORIGIN/version.txt?$(Build.BuildId)" || true)"
                     [[ "$live" == "$(Build.SourceVersion)" ]] \
                       || fail "The files were uploaded, but $ORIGIN does not show them. FTP_FOLDER may be the wrong folder."
-                    for path in / /help /robots.txt; do
+                    bash scripts/check-live.sh || {
+                      echo "Sending the files once more"
+                      bash scripts/deploy-ftp.sh
+                      bash scripts/check-live.sh || fail "Some files on $ORIGIN are not the ones that were built"
+                    }
+                    for path in / /help; do
                       curl -sS --fail --max-time 20 -o /dev/null "$ORIGIN$path" || fail "$ORIGIN$path does not answer"
                       echo "$path ok"
                     done
@@ -75,3 +81,6 @@ stages:
                     curl -sSI --max-time 20 "$ORIGIN/" | grep -qi '^content-security-policy:' || fail "The security headers are missing"
                     echo "The website is at $ORIGIN"
                   displayName: Check the live pages
+                  workingDirectory: $(Build.SourcesDirectory)
+                  env:
+                    FTP_PASSWORD: $(FTP_PASSWORD)
