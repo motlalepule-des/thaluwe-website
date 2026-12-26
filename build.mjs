@@ -51,7 +51,51 @@ export function render(page, layout, pages = [page]) {
   })
 }
 
-export function build({ release = false, out = join(root, 'dist') } = {}) {
+/** The first line of the .htaccess this build writes. The upload replaces only a file that starts with it. */
+export const HTACCESS_MARK = '# Written by thaluwe-website. Change it in build.mjs, not here.'
+
+/**
+ * The domain's own hosting runs Apache or LiteSpeed, which read .htaccess. It says the same as staticwebapp.config.json
+ * says to Azure, and takes its headers from there, so the two hosts cannot drift apart.
+ */
+export function htaccess() {
+  const { globalHeaders, routes } = JSON.parse(readFileSync(join(root, 'staticwebapp.config.json'), 'utf8'))
+  const { 'Cache-Control': pageCache, ...headers } = globalHeaders
+  const assetCache = routes.find((entry) => entry.route === '/assets/*').headers['Cache-Control']
+  const host = new URL(site.origin).host
+  return `${HTACCESS_MARK}
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType font/woff2 .woff2
+AddType image/webp .webp
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# The hosting proves the certificate through this folder, so it is left alone.
+RewriteRule ^\\.well-known/ - [L]
+# One address for every page: https, without www.
+RewriteCond %{HTTP_HOST} ^www\\. [NC]
+RewriteRule ^ https://${host}%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://${host}%{REQUEST_URI} [R=301,L]
+RewriteRule ^assets/?$ - [R=404,L]
+# /help shows help.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-z0-9-]+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+SetEnvIf Request_URI "^/assets/" ASSET
+Header set Cache-Control "${pageCache}" env=!ASSET
+Header set Cache-Control "${assetCache}" env=ASSET
+${Object.entries(headers).map(([name, value]) => `Header always set ${name} "${value}"`).join('\n')}
+</IfModule>
+`
+}
+
+export function build({ release = false, apache = false, out = join(root, 'dist') } = {}) {
   // A release leaves drafts out, with the footer's links to them: a visitor never meets unapproved legal text.
   const pages = readPages().filter((page) => !(release && page.draft))
   rmSync(out, { recursive: true, force: true })
@@ -70,12 +114,13 @@ export function build({ release = false, out = join(root, 'dist') } = {}) {
       .join('\n')}\n</urlset>\n`,
   )
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.origin}/sitemap.xml\n`)
+  if (apache) writeFileSync(join(out, '.htaccess'), htaccess())
   return pages
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    const pages = build({ release: process.argv.includes('--release') })
+    const pages = build({ release: process.argv.includes('--release'), apache: process.argv.includes('--apache') })
     console.log(`Built ${pages.length} pages into dist/`)
   } catch (error) {
     console.error(error.message)

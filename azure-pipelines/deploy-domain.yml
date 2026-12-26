@@ -1,0 +1,77 @@
+# Deploy to thaluwe.co.za — Azure DevOps Pipelines
+#
+# Tests and builds the public website and uploads it to the domain's own hosting over encrypted FTP
+# (docs/deployment.md). Manual only. Pages still marked as a draft are left out.
+
+trigger: none
+pr: none
+
+lockBehavior: sequential
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  # FTP_HOST, FTP_USER, FTP_FOLDER and the secret FTP_PASSWORD
+  - group: thaluwe-website
+  - name: ORIGIN
+    value: https://thaluwe.co.za
+
+stages:
+  - stage: Deploy
+    displayName: Deploy to thaluwe.co.za
+    jobs:
+      - deployment: deploy
+        displayName: Website
+        environment: prod
+        timeoutInMinutes: 20
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - task: UseNode@1
+                  displayName: Node 22
+                  inputs:
+                    version: 22.x
+
+                - bash: |
+                    set -euo pipefail
+                    npm test
+                    npm run build:domain
+                    echo "$(Build.SourceVersion)" > dist/version.txt
+                  displayName: Test and build
+                  workingDirectory: $(Build.SourcesDirectory)
+
+                # The site sends every visitor to https, so without a certificate nobody could open it.
+                - bash: |
+                    set -euo pipefail
+                    curl -sS --max-time 30 -o /dev/null "$ORIGIN/" \
+                      || { echo "##vso[task.logissue type=error]$ORIGIN has no working certificate. Turn on SSL in the hosting panel first. Nothing was uploaded."; exit 1; }
+                  displayName: Check the certificate
+
+                - bash: |
+                    set -euo pipefail
+                    sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
+                    bash scripts/deploy-ftp.sh
+                  displayName: Upload the pages
+                  workingDirectory: $(Build.SourcesDirectory)
+                  env:
+                    FTP_PASSWORD: $(FTP_PASSWORD)
+
+                - bash: |
+                    set -euo pipefail
+                    fail() { echo "##vso[task.logissue type=error]$1"; exit 1; }
+                    live="$(curl -sS --fail --max-time 20 "$ORIGIN/version.txt?$(Build.BuildId)" || true)"
+                    [[ "$live" == "$(Build.SourceVersion)" ]] \
+                      || fail "The files were uploaded, but $ORIGIN does not show them. FTP_FOLDER may be the wrong folder."
+                    for path in / /help /robots.txt; do
+                      curl -sS --fail --max-time 20 -o /dev/null "$ORIGIN$path" || fail "$ORIGIN$path does not answer"
+                      echo "$path ok"
+                    done
+                    [[ "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$ORIGIN/no-such-page")" == 404 ]] \
+                      || fail "An address that does not exist should answer 404"
+                    curl -sSI --max-time 20 "$ORIGIN/" | grep -qi '^content-security-policy:' || fail "The security headers are missing"
+                    echo "The website is at $ORIGIN"
+                  displayName: Check the live pages

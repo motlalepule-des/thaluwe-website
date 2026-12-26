@@ -1,7 +1,7 @@
 # Putting the website online
 
 The site runs on the Azure Static Web Apps Free plan, which has no monthly fee. Nothing goes online by itself: a
-person runs the pipeline.
+person runs a pipeline. The same pages can also go to the domain's own hosting (below).
 
 ## The pipeline, once
 
@@ -16,15 +16,39 @@ In Azure DevOps, create a pipeline from `azure-pipelines/deploy.yml` in this rep
 Pages marked `"draft": true` are left out of a release. To put the terms and the privacy notice online, have them checked,
 fill in every `[TBC]`, remove the mark from both pages and release again.
 
-## Point thaluwe.co.za at it
+## thaluwe.co.za, on the domain's own hosting
 
-1. At the domain registrar, add a CNAME record: `www` to the site's `….azurestaticapps.net` address.
-2. Set `customDomain` to `www.thaluwe.co.za` in `infra/env/prod.bicepparam` and run the pipeline again.
-3. The bare name `thaluwe.co.za` cannot be a CNAME. Check what the registrar offers. Either it forwards the bare name
-   to `www`, or Azure takes it as a second domain. Not decided yet.
-4. If `www` becomes the main address, change `origin` in `src/site.json` to match.
+`azure-pipelines/deploy-domain.yml` uploads the same pages to the web hosting that comes with the domain, over encrypted
+FTP. No web record of the domain changes. The Azure address stays as a place to look at a release first.
 
-Change only the web records. Leave the mail records (MX and TXT) and `admin`, `pos`, `api` and `identity` alone.
+### Once
+
+1. In the hosting panel, create an FTP account that can reach only the folder the website is served from (usually
+   `public_html`).
+2. Check that https://thaluwe.co.za opens without a warning. The pipeline stops if the certificate does not work.
+3. In Azure DevOps, under **Pipelines > Library**, add a variable group `thaluwe-website`:
+
+   | Name | Value |
+   |:--|:--|
+   | `FTP_HOST` | The FTP server. If the upload says the certificate does not match, use the server's own name from the panel, not `ftp.thaluwe.co.za` |
+   | `FTP_USER` | The FTP account's name |
+   | `FTP_PASSWORD` | Its password. Press the lock, so it is kept as a secret |
+   | `FTP_FOLDER` | The folder as that account sees it: `/` for an account limited to the website folder, otherwise `public_html` |
+
+4. Create a pipeline from `azure-pipelines/deploy-domain.yml`. On its first run, permit it to use the group.
+
+### Each release
+
+Run the pipeline and approve it. It tests, builds, uploads, then checks the live pages.
+
+- It never deletes anything on the hosting. A page taken off the website must be deleted in the panel by hand.
+- It stops before uploading if the folder holds a `.htaccess` that this website did not write.
+- It refuses a server that offers no encryption, so the password never travels in the open.
+
+`npm run build:domain` adds the `.htaccess`: https without `www`, addresses without `.html`, the page for a wrong
+address, and the headers from `staticwebapp.config.json`. Change them there, once, for both hosts.
+
+Leave the mail records (MX and TXT) and `admin`, `pos`, `api` and `identity` alone.
 
 ## After it is live
 
