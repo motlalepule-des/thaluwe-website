@@ -14,6 +14,7 @@ The design is [Thaluwe website design](https://claude.ai/artifact/UmrYQwMB26yn8j
 
 - Any shop can sign up from the site.
 - R100 for 30 days, after a free trial of 30 days.
+- The Pilot plan is valid from 1 January to 31 December 2027 only. After that shops need to move to Starter, R150 for 30 days (2026-12-27). Say so wherever the price is shown.
 - Thaluwe is presented as a commerce platform, not just another POS.
 - Show enough of the till to sell it, and no more.
 - The supplier portal and the marketplace are "Coming soon". Wholesale stays off the site for now.
@@ -27,6 +28,7 @@ The design is [Thaluwe website design](https://claude.ai/artifact/UmrYQwMB26yn8j
 | Fact on the site | Source | When it changes |
 |:--|:--|:--|
 | Price, days, trial | The Pilot plan in Admin | Change `src/site.json` the same day |
+| Pilot’s last day, the next plan and its price | The last day and next plan of Pilot in Admin | Change `src/site.json` the same day |
 | 7 more days after a plan runs out | `Subscriptions:Prepaid:GraceDays` in thaluwe-commerce-api | `src/site.json` |
 
 ## Pictures

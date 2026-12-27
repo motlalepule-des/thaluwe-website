@@ -7,7 +7,12 @@
   "company": "Digital Edge Solutions (Pty) Ltd",
   "registration": "2022/298764/07",
   "address": "Sasolburg, Free State, 1949",
+  "plan": "Pilot",
   "price": "R100",
+  "planFrom": "1 January",
+  "planUntil": "31 December 2027",
+  "nextPlan": "Starter",
+  "nextPrice": "R150",
   "periodDays": "30",
   "trialDays": "30",
   "graceDays": "7"
