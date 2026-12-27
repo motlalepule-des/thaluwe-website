@@ -93,7 +93,8 @@ test('wherever the price is shown, so are the plan’s dates and what follows it
 
 test('the home page downloads under 500 KB on a phone', () => {
   const files = ['index.html', 'styles.css', 'assets/archivo.woff2', 'assets/logo.svg', 'assets/logo-white.svg',
-    'assets/home-till-phone.webp', 'assets/home-day-profit.webp', 'assets/favicon.png']
+    'assets/home-till-phone.webp', 'assets/home-day-profit.webp', 'assets/favicon.png',
+    ...readdirSync(join(out, 'assets/art')).map((name) => `assets/art/${name}`)]
   const total = files.reduce((sum, path) => sum + statSync(join(out, path)).size, 0)
   assert.ok(total < 500_000, `${total} bytes`)
   // WhatsApp leaves the picture out of a link's preview when the file is too big.
@@ -106,4 +107,11 @@ test('the domain hosting sends the same security headers as Azure', () => {
   assert.ok(rules.startsWith(HTACCESS_MARK))
   for (const [name, value] of Object.entries(globalHeaders)) assert.ok(rules.includes(`${name} "${value}"`), name)
   assert.ok(!existsSync(join(out, '.htaccess')), 'only the build for the domain carries it')
+})
+
+// The owner asked on 2026-12-27 for less text and more pictures (docs/pages.md).
+test('the home page stays short: what is seen without opening a question', () => {
+  const main = html['index.html'].match(/<main[^>]*>([\s\S]*)<\/main>/)[1].replace(/<\/summary>[\s\S]*?<\/details>/g, ' ')
+  const words = main.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length
+  assert.ok(words <= 340, `${words} words`)
 })

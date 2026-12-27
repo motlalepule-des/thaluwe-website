@@ -82,64 +82,71 @@ h3.large { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: 
 }
 .day img { width: 100%; height: auto; border-radius: 8px; }
 
-/* Home: what it does */
-.heading { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 56px; margin-bottom: clamp(32px, 5vw, 56px); }
-.heading h2 { flex: 1 1 420px; }
-.heading p { flex: 1 1 320px; max-width: 44ch; font-size: 19px; }
-.parts { display: flex; flex-wrap: wrap; gap: 36px 56px; }
-.parts li { flex: 1 1 300px; padding-top: 20px; border-top: 2px solid var(--navy); }
-.parts p, .steps p { margin-top: 6px; max-width: 38ch; color: var(--muted); }
+/* Home: drawings. Each one is an SVG in assets/art, 240 by 180. */
+.flow img, .shops img, .signal img, .steps img, .net img { width: 100%; height: auto; }
 
-/* Home: a kota and its stock */
+/* Home: one sale and what it reaches */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; margin-top: 44px; }
+.sold { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 32px; border-radius: 24px; background: var(--green); text-align: center; }
+.sold img { max-width: 340px; margin: 0 auto 16px; }
+.sold p { font-size: 32px; font-weight: 750; }
+.sold::after { content: ''; position: absolute; left: calc(100% + 18px); top: 50%; border: 22px solid transparent; border-left: 30px solid var(--green); border-right: 0; transform: translateY(-50%); }
+.tells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tells li { padding: 20px 20px 24px; border-radius: 24px; background: var(--pale); text-align: center; }
+.tells img { max-width: 220px; margin: 0 auto 12px; }
+
+/* Home: a kota and its stock. The names line up with the five layers of the drawing. */
 .kota { align-items: center; }
 .kota .lead { margin-top: 20px; font-weight: 500; }
-.gains { margin-top: 24px; }
-.gains li { padding: 14px 0; max-width: 54ch; border-top: 2px solid var(--navy); font-weight: 500; }
-.gains strong { display: block; font-size: 20px; font-weight: 700; }
-.count { padding: clamp(18px, 3vw, 32px); border-radius: 20px; background: #fff; }
-.count table { width: 100%; border-collapse: collapse; font-size: 17px; font-variant-numeric: tabular-nums; }
-.count caption { padding-bottom: 14px; text-align: left; font-size: 23px; font-weight: 700; }
-.count th, .count td { padding: 14px 0 14px 12px; border-top: 1px solid var(--line); text-align: right; }
-.count th:first-child { padding-left: 0; text-align: left; }
-.count thead th { padding-block: 8px; border: 0; color: var(--muted); font-size: 15px; font-weight: 550; }
-.count td:last-child { font-weight: 700; }
-
-/* Home: supplier, shop, shopper. The line between the cards is drawn by the card that follows it. */
-.network h2 { max-width: 16em; }
-.network .lead { margin: 18px 0 36px; }
-.net { display: flex; align-items: stretch; gap: 44px; }
-.net li { position: relative; flex: 1 1 0; padding: clamp(22px, 3vw, 32px); border-radius: 20px; background: #fff; }
-.net li + li::before { content: ''; position: absolute; right: 100%; top: 50%; width: 44px; height: 3px; background: var(--navy); }
-.net .state { margin-bottom: 14px; font-size: 16px; font-weight: 650; }
-.net h3 { margin-bottom: 8px; }
-.net .open { background: var(--green); font-weight: 500; }
-
-/* Home: no signal */
-.signal .lead { margin-top: 20px; max-width: 40ch; color: var(--on-navy); }
-.signal .small { margin-top: 16px; max-width: 46ch; color: #b9c6d8; }
-.log { align-self: center; }
-.log li { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--navy-line); }
-.log .off { padding: 6px 20px; border: 0; background: var(--green); color: var(--navy); font-weight: 600; }
-.log .off.first { margin-top: 12px; padding-top: 20px; border-radius: 12px 12px 0 0; }
-.log .off.last { margin-bottom: 12px; padding-bottom: 20px; border-radius: 0 0 12px 12px; }
+.gains { margin-top: 24px; font-size: 20px; font-weight: 650; }
+.gains li { padding: 12px 0; border-top: 2px solid var(--navy); }
+.parts { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px; margin: 0; padding: 28px clamp(12px, 3vw, 32px); border-radius: 24px; background: #fff; }
+.parts img { width: 100%; height: auto; }
+.parts ul { display: grid; grid-template-rows: 88fr 88fr 88fr 88fr 168fr; }
+.parts li { display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--line); color: var(--muted); }
+.parts li:first-child { border-top: 0; }
+.parts strong { color: var(--navy); font-size: clamp(21px, 2.4vw, 30px); line-height: 1.1; }
 
 /* Home: kinds of shop */
-.shops { margin-top: 36px; }
-.shops li { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 2px solid var(--navy); }
-.shops h3 { flex: 1 1 300px; }
-.shops p { flex: 2 1 320px; max-width: 60ch; font-size: 18px; }
+.shops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 40px; }
+.shops img { padding: 16px 12px; border-radius: 24px; background: var(--pale); }
+.shops h3 { margin-top: 18px; }
+.shops p { margin-top: 4px; color: var(--muted); }
 
-/* Home: price */
-.price { align-items: center; }
-.price h2 { font-size: clamp(64px, 10vw, 128px); line-height: .95; font-weight: 800; letter-spacing: -.04em; }
+/* Home: no signal */
+.signal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 56px; margin-top: 32px; }
+.signal li { text-align: center; }
+.signal img { max-width: 300px; margin: 0 auto 8px; }
+.navy .small { margin-top: 36px; color: var(--on-navy); }
+
+/* Home: price, and which price applies when */
+.price { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 72px; }
+.price > * { flex: 1 1 380px; min-width: 0; }
+.price h2 { font-size: clamp(72px, 11vw, 144px); line-height: .92; font-weight: 800; letter-spacing: -.04em; }
 .price .period { display: block; margin-top: 8px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 650; line-height: 1.15; letter-spacing: 0; }
-.price .terms { margin-bottom: 20px; max-width: 44ch; font-size: 20px; font-weight: 500; }
-.price .ends { margin-bottom: 26px; max-width: 48ch; font-weight: 500; }
+.price .terms { margin-bottom: 20px; max-width: 26ch; font-size: 22px; font-weight: 600; }
+.plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.6fr); gap: 6px; margin-top: 48px; }
+.plan li { padding: 22px 24px; background: #fff; }
+.plan li:first-child { border-radius: 20px 0 0 20px; }
+.plan li:last-child { border-radius: 0 20px 20px 0; }
+.plan .now { background: var(--navy); color: #fff; }
+.plan strong { display: block; font-size: 32px; line-height: 1.1; font-weight: 750; }
+.plan span { display: block; margin-top: 6px; max-width: 34ch; font-weight: 500; }
 
 /* Home: three steps */
-.steps { display: flex; flex-wrap: wrap; gap: 36px 56px; margin-top: 36px; counter-reset: step; }
-.steps li { flex: 1 1 260px; counter-increment: step; }
-.steps li::before { content: counter(step); display: block; margin-bottom: 12px; color: var(--green-text); font-size: 52px; line-height: 1; font-weight: 750; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; margin-top: 36px; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps img { padding: 16px; border-radius: 24px; background: var(--pale); }
+.steps h3 { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.steps h3::before { content: counter(step); flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; line-height: 40px; text-align: center; }
+
+/* Home: supplier, shop, shopper. The line between the cards is drawn by the card that follows it. */
+.net { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 40px; }
+.net li { position: relative; padding: 24px; border-radius: 24px; background: #fff; text-align: center; }
+.net li + li::before { content: ''; position: absolute; right: 100%; top: 50%; width: 44px; height: 3px; background: var(--navy); }
+.net img { max-width: 260px; margin: 0 auto 12px; }
+.net .state { font-weight: 650; }
+.net .open { background: var(--green); }
 
 /* Questions */
 .questions { gap: 28px 72px; }
@@ -182,14 +189,41 @@ footer a:hover { color: #fff; }
 @media (max-width: 1000px) {
   .hero-picture .day { left: 16px; }
 }
+@media (max-width: 900px) {
+  .shops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 60px; }
+  .sold::after { left: 50%; top: calc(100% + 14px); border: 22px solid transparent; border-top: 28px solid var(--green); border-bottom: 0; transform: translateX(-50%); }
+}
 @media (max-width: 760px) {
-  .net { flex-direction: column; gap: 28px; }
-  .net li + li::before { right: auto; left: 50%; top: -28px; width: 3px; height: 28px; }
   .foot-links img { flex-basis: 100%; object-fit: contain; object-position: left; }
 }
 @media (max-width: 600px) {
-  .count table { font-size: 15px; }
-  .count th, .count td { padding-left: 8px; }
+  h3 { font-size: 20px; }
+  .band { padding-block: 48px; }
+  .parts li { font-size: 15px; line-height: 1.2; }
+  .parts strong { font-size: 19px; }
+  .flow { margin-top: 28px; }
+  .sold { padding: 20px; }
+  .sold img { max-width: 230px; margin-bottom: 8px; }
+  .tells { gap: 12px; }
+  .tells li { padding: 14px 10px 18px; border-radius: 18px; }
+  .shops { gap: 28px 14px; margin-top: 28px; }
+  .shops img { padding: 10px 6px; border-radius: 18px; }
+  .shops p { font-size: 16px; line-height: 1.35; }
+  /* The picture beside its words, so three of them take one screen. */
+  .signal, .steps, .net { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+  .signal li, .steps li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; text-align: left; }
+  .steps img { padding: 8px; border-radius: 16px; }
+  .steps h3 { margin: 0; }
+  .net { gap: 24px; }
+  .net li { display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 18px; padding: 16px; text-align: left; }
+  .net img { grid-row: span 2; margin: 0; }
+  .net h3 { align-self: end; }
+  .net li + li::before { right: auto; left: 74px; top: -24px; width: 3px; height: 24px; }
+  .plan { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .plan li { padding: 16px 20px; }
+  .plan li:first-child { border-radius: 18px 18px 0 0; }
+  .plan li:last-child { border-radius: 0 0 18px 18px; }
   .hero-picture .till { aspect-ratio: 39 / 50; object-fit: cover; object-position: top; }
   .hero-picture .day { left: 24px; right: 24px; bottom: 18px; width: auto; padding: 10px; }
 }
