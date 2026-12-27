@@ -16,6 +16,7 @@ The website has no feature in the hub's catalogue yet, so its cases use the pref
 | WEB-UNIT-007 | The site map lists every finished page and nothing else |
 | WEB-UNIT-008 | No phone number, WhatsApp or wholesale |
 | WEB-UNIT-009 | The home page is under 500 KB on a phone |
+| WEB-UNIT-012 | Wherever the price is shown, so are the Pilot plan’s dates and the next plan’s price |
 | WEB-UNIT-011 | The domain hosting sends the same security headers as Azure |
 
 ## By hand, before a release

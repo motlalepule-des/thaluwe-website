@@ -81,6 +81,16 @@ test('the site shows no phone number and never mentions WhatsApp or wholesale', 
   for (const [name, text] of Object.entries(html)) assert.doesNotMatch(text, /tel:|whatsapp|wholesale/i, name)
 })
 
+test('wherever the price is shown, so are the plan’s dates and what follows it', () => {
+  for (const [name, text] of Object.entries(html)) {
+    if (!text.includes(`${site.price} for`) && !text.includes(`${site.price} <`)) continue
+    for (const fact of [site.planFrom, site.planUntil, `${site.nextPlan} plan, which is ${site.nextPrice}`]) {
+      assert.ok(text.includes(fact), `${name}: shows the price but not “${fact}”`)
+    }
+  }
+  assert.ok(html['index.html'].includes(site.planUntil))
+})
+
 test('the home page downloads under 500 KB on a phone', () => {
   const files = ['index.html', 'styles.css', 'assets/archivo.woff2', 'assets/logo.svg', 'assets/logo-white.svg',
     'assets/home-till-phone.webp', 'assets/home-day-profit.webp', 'assets/favicon.png']
