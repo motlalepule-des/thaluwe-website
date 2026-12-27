@@ -46,7 +46,6 @@ export function render(page, layout, pages = [page]) {
     // The menu's links to parts of the home page work from every page.
     home: page.path === '/' ? '' : '/',
     legalLinks: legalLinks(pages),
-    helpCurrent: page.path === '/help' ? ' aria-current="page"' : '',
     main: draftNotice + fill(page.body, values),
   })
 }
@@ -80,7 +79,7 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://${host}%{REQUEST_URI} [R=301,L]
 RewriteRule ^assets/?$ - [R=404,L]
-# /help shows help.html
+# /terms shows terms.html
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^([a-z0-9-]+)$ $1.html [L]

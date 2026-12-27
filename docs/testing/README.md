@@ -25,8 +25,8 @@ The website has no feature in the hub's catalogue yet, so its cases use the pref
 | WEB-UI-001 | Open each page at 1280, 390 and 320 pixels wide | Nothing is cut off and nothing scrolls sideways |
 | WEB-UI-002 | Go through the home page with the Tab key only | The focus ring is always visible, and Enter opens each question |
 | WEB-UI-003 | Tap **Try it free for 30 days** | The sign-up form opens in Admin |
-| WEB-UI-004 | Follow Help on a phone, from sign-up to a first sale | Every button is named as Help names it |
+| WEB-UI-004 | Look for Help on the site, and open `/help` | No link to it, and the "We can't find that page" page. Home says Help is in Admin and the till |
 | WEB-UI-005 | Send the address to yourself on WhatsApp | The preview shows the logo and the headline |
 | WEB-UI-006 | Open an address that does not exist | The "We can't find that page" page, with a way home |
-| WEB-UI-007 | On the domain, open `http://thaluwe.co.za/help`, and `https://www.thaluwe.co.za/help` once `www` points at the same hosting | Ends at `https://thaluwe.co.za/help` |
+| WEB-UI-007 | On the domain, open `http://thaluwe.co.za`, and `https://www.thaluwe.co.za` once `www` points at the same hosting | Ends at `https://thaluwe.co.za` |
 | WEB-UI-008 | Release to the domain with an extra file in the web folder | The file is still there afterwards |

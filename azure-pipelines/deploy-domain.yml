@@ -72,10 +72,7 @@ stages:
                       bash scripts/deploy-ftp.sh
                       bash scripts/check-live.sh || fail "Some files on $ORIGIN are not the ones that were built"
                     }
-                    for path in / /help; do
-                      curl -sS --fail --max-time 20 -o /dev/null "$ORIGIN$path" || fail "$ORIGIN$path does not answer"
-                      echo "$path ok"
-                    done
+                    curl -sS --fail --max-time 20 -o /dev/null "$ORIGIN/" || fail "$ORIGIN does not answer"
                     [[ "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$ORIGIN/no-such-page")" == 404 ]] \
                       || fail "An address that does not exist should answer 404"
                     curl -sSI --max-time 20 "$ORIGIN/" | grep -qi '^content-security-policy:' || fail "The security headers are missing"

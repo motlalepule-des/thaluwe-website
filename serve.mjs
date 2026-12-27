@@ -1,4 +1,4 @@
-// Shows dist/ at http://localhost:4300 the way the host does: /help serves help.html, with the host's headers.
+// Shows dist/ at http://localhost:4300 the way the host does: /terms serves terms.html, with the host's headers.
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, posix } from 'node:path'
