@@ -21,6 +21,7 @@ The design is [Thaluwe website design](https://claude.ai/artifact/UmrYQwMB26yn8j
 - 24 December: the way a kota sale brings the stock down, and the stock count, is a selling point of its own on Home.
 - 27 December: no Help on the public site. It lives in Admin and in the till, where it can be searched
   (`src/features/help/content` in thaluwe-admin-web and thaluwe-pos-web).
+- 27 December: less text and more pictures on Home, so people don't get lost in it.
 - Contact is by email only. The address reads "Sasolburg, Free State, 1949".
 
 ## Where the facts come from

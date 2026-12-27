@@ -18,6 +18,7 @@ The website has no feature in the hub's catalogue yet, so its cases use the pref
 | WEB-UNIT-009 | The home page is under 500 KB on a phone |
 | WEB-UNIT-012 | Wherever the price is shown, so are the Pilot plan’s dates and the next plan’s price |
 | WEB-UNIT-011 | The domain hosting sends the same security headers as Azure |
+| WEB-UNIT-013 | Home stays under 340 visible words |
 
 ## By hand, before a release
 
@@ -31,3 +32,4 @@ The website has no feature in the hub's catalogue yet, so its cases use the pref
 | WEB-UI-006 | Open an address that does not exist | The "We can't find that page" page, with a way home |
 | WEB-UI-007 | On the domain, open `http://thaluwe.co.za`, and `https://www.thaluwe.co.za` once `www` points at the same hosting | Ends at `https://thaluwe.co.za` |
 | WEB-UI-008 | Release to the domain with an extra file in the web folder | The file is still there afterwards |
+| WEB-UI-009 | Open Home at 320, 390 and 1280 pixels wide and scroll to the end | Every drawing shows, and the kota's five layers line up with their names |

@@ -14,6 +14,9 @@
 - Colours are the variables at the top of `src/styles.css`. Text on green is always navy; white on it is too faint.
 - Archivo is the only typeface, served from this site. The logo is the straight T, never redrawn.
 - Two product pictures at most on the home page: enough to sell it, not a tour. No other company's brand in them.
+- A picture first, then a few words. On Home a section is a heading, its drawing and one line at most; detail goes in the
+  questions at the bottom, which start closed. A test holds what is visible to 340 words.
+- Drawings are flat SVGs in `src/assets/art`, 240 by 180, in the site's colours, with no words inside them.
 - Every page works from 320 pixels wide with no sideways scrolling. Buttons and menu links are at least 44 pixels tall.
 - WCAG 2.2 AA: a visible focus ring, headings in order, words for every picture.
 
