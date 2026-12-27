@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { build, readPages, render, site } from '../build.mjs'
+import { build, htaccess, HTACCESS_MARK, readPages, render, site } from '../build.mjs'
 
 const out = join(mkdtempSync(join(tmpdir(), 'thaluwe-website-')), 'dist')
 const pages = build({ out })
@@ -88,4 +88,12 @@ test('the home page downloads under 500 KB on a phone', () => {
   assert.ok(total < 500_000, `${total} bytes`)
   // WhatsApp leaves the picture out of a link's preview when the file is too big.
   assert.ok(readdirSync(join(out, 'assets')).every((name) => statSync(join(out, 'assets', name)).size < 300_000))
+})
+
+test('the domain hosting sends the same security headers as Azure', () => {
+  const { globalHeaders } = JSON.parse(readFileSync(new URL('../staticwebapp.config.json', import.meta.url), 'utf8'))
+  const rules = htaccess()
+  assert.ok(rules.startsWith(HTACCESS_MARK))
+  for (const [name, value] of Object.entries(globalHeaders)) assert.ok(rules.includes(`${name} "${value}"`), name)
+  assert.ok(!existsSync(join(out, '.htaccess')), 'only the build for the domain carries it')
 })

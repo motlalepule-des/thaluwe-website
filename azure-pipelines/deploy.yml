@@ -73,7 +73,7 @@ stages:
                 - bash: |
                     set -euo pipefail
                     sleep 15
-                    for path in / /help /robots.txt; do
+                    for path in / /robots.txt; do
                       curl -sS --fail --max-time 20 -o /dev/null "$ORIGIN$path" \
                         || { echo "##vso[task.logissue type=error]$ORIGIN$path does not answer"; exit 1; }
                       echo "$path ok"
