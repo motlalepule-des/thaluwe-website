@@ -179,6 +179,11 @@ details p { margin-bottom: 20px; max-width: 66ch; color: var(--muted); }
 .soon .lead { margin: 22px 0 28px; font-weight: 500; }
 .soon .address { margin-top: 14px; font-weight: 500; overflow-wrap: anywhere; }
 
+/* Home: the community */
+.community { align-items: center; }
+.community img { flex: 0 1 380px; width: 100%; max-width: 380px; height: auto; margin-inline: auto; }
+.community .lead { margin: 20px 0 28px; font-weight: 500; }
+
 /* Terms and privacy */
 .page { padding-block: clamp(36px, 5vw, 72px) clamp(56px, 8vw, 108px); }
 .page h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.02; }
@@ -229,7 +234,7 @@ footer a:hover { color: #fff; }
   .choice { gap: 16px; margin-top: 28px; }
   .choice > div, .choice > .ours { grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 16px; padding: 20px 16px; }
   .choice ul { margin-top: 8px; font-size: 17px; }
-  .targets img { flex-basis: 100%; max-width: 260px; }
+  .targets img, .community img { flex-basis: 100%; max-width: 260px; }
   .flow { margin-top: 28px; }
   .sold { padding: 20px; }
   .sold img { max-width: 230px; margin-bottom: 8px; }
