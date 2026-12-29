@@ -4,7 +4,7 @@
 
 - Thaluwe is a commerce platform for the whole shop. The till is one part of it. "Till" means only the selling screen.
 - Plain South African English that a shop owner uses: shop, till, back office, no signal, cash up. Not tenant,
-  terminal, portal, offline-first or subscription.
+  terminal, portal, offline-first or subscription. "Supplier portal" and "Partner portal" are names, so they stay.
 - Only claim what works today. No made-up customers, numbers or reviews.
 - Apps that are not open are marked "Coming soon", with no date. Wholesale is not named for now.
 - The only contact is the email address in `src/site.json`. No phone number and no WhatsApp.
