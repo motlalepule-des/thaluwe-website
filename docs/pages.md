@@ -25,6 +25,7 @@ The design is [Thaluwe website design](https://claude.ai/artifact/UmrYQwMB26yn8j
   (`src/features/help/content` in thaluwe-admin-web and thaluwe-pos-web).
 - 27 December: less text and more pictures on Home, so people don't get lost in it.
 - 29 December: a page each for the supplier portal and the partner portal, left as "Coming soon". No date, fee or commission on them.
+- 29 December: Home asks "Do you want a POS, or help to run your business?" right after the first screen. The word limit went from 340 to 380 for it.
 - Contact is by email only. The address reads "Sasolburg, Free State, 1949".
 
 ## Where the facts come from

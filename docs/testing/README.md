@@ -18,7 +18,7 @@ The website has no feature in the hub's catalogue yet, so its cases use the pref
 | WEB-UNIT-009 | The home page is under 500 KB on a phone |
 | WEB-UNIT-012 | Wherever the price is shown, so are the Pilot plan’s dates and the next plan’s price |
 | WEB-UNIT-011 | The domain hosting sends the same security headers as Azure |
-| WEB-UNIT-013 | Home stays under 340 visible words |
+| WEB-UNIT-013 | Home stays under 380 visible words |
 | WEB-UNIT-014 | The supplier and partner portal pages say "Coming soon", are linked from every page, and offer no sign-up of their own |
 
 ## By hand, before a release
