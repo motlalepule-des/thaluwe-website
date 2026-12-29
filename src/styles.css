@@ -94,6 +94,11 @@ h3.large { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: 
 .choice li { padding: 8px 0; border-top: 1px solid var(--line); }
 .choice .ours li { border-color: var(--navy); }
 
+/* Home: the owner's targets */
+.targets { align-items: center; }
+.targets .lead { margin-top: 20px; color: var(--on-navy); font-weight: 500; }
+.targets img { flex: 0 1 380px; width: 100%; max-width: 380px; height: auto; margin-inline: auto; }
+
 /* Home: one sale and what it reaches */
 .flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; margin-top: 44px; }
 .sold { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 32px; border-radius: 24px; background: var(--green); text-align: center; }
@@ -224,6 +229,7 @@ footer a:hover { color: #fff; }
   .choice { gap: 16px; margin-top: 28px; }
   .choice > div, .choice > .ours { grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 16px; padding: 20px 16px; }
   .choice ul { margin-top: 8px; font-size: 17px; }
+  .targets img { flex-basis: 100%; max-width: 260px; }
   .flow { margin-top: 28px; }
   .sold { padding: 20px; }
   .sold img { max-width: 230px; margin-bottom: 8px; }

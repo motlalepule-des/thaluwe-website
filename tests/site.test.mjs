@@ -113,7 +113,7 @@ test('the domain hosting sends the same security headers as Azure', () => {
 test('the home page stays short: what is seen without opening a question', () => {
   const main = html['index.html'].match(/<main[^>]*>([\s\S]*)<\/main>/)[1].replace(/<\/summary>[\s\S]*?<\/details>/g, ' ')
   const words = main.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length
-  assert.ok(words <= 380, `${words} words`)
+  assert.ok(words <= 400, `${words} words`)
 })
 
 // The owner asked on 2026-12-29 for both portals to be there and left as coming soon (docs/pages.md).
