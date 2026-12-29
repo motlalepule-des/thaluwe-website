@@ -7,7 +7,7 @@
   terminal, portal, offline-first or subscription. "Supplier portal" and "Partner portal" are names, so they stay.
 - Only claim what works today. No made-up customers, numbers or reviews.
 - Apps that are not open are marked "Coming soon", with no date. Wholesale is not named for now.
-- The only contact is the email address in `src/site.json`. No phone number and no WhatsApp.
+- The only contact is the email address in `src/site.json`. No phone number and no WhatsApp. The community is the Facebook page.
 
 ## Looks
 
@@ -15,7 +15,7 @@
 - Archivo is the only typeface, served from this site. The logo is the straight T, never redrawn.
 - Two product pictures at most on the home page: enough to sell it, not a tour. No other company's brand in them.
 - A picture first, then a few words. On Home a section is a heading, its drawing and one line at most; detail goes in the
-  questions at the bottom, which start closed. A test holds what is visible to 340 words.
+  questions at the bottom, which start closed. A test holds what is visible to 420 words.
 - Drawings are flat SVGs in `src/assets/art`, 240 by 180, in the site's colours, with no words inside them.
 - Every page works from 320 pixels wide with no sideways scrolling. Buttons and menu links are at least 44 pixels tall.
 - WCAG 2.2 AA: a visible focus ring, headings in order, words for every picture.

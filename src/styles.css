@@ -85,6 +85,20 @@ h3.large { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: 
 /* Home: drawings. Each one is an SVG in assets/art, 240 by 180. */
 .flow img, .shops img, .signal img, .steps img, .net img { width: 100%; height: auto; }
 
+/* Home: just a POS, or Thaluwe */
+.choice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 24px; margin-top: 40px; }
+.choice > div { display: grid; align-content: center; gap: 20px; padding: 32px; border-radius: 24px; background: #fff; }
+.choice > .ours { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 32px; background: var(--green); }
+.choice img { width: 100%; max-width: 300px; height: auto; margin-inline: auto; }
+.choice ul { margin-top: 12px; font-size: 19px; font-weight: 600; }
+.choice li { padding: 8px 0; border-top: 1px solid var(--line); }
+.choice .ours li { border-color: var(--navy); }
+
+/* Home: the owner's targets */
+.targets { align-items: center; }
+.targets .lead { margin-top: 20px; color: var(--on-navy); font-weight: 500; }
+.targets img { flex: 0 1 380px; width: 100%; max-width: 380px; height: auto; margin-inline: auto; }
+
 /* Home: one sale and what it reaches */
 .flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; margin-top: 44px; }
 .sold { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 32px; border-radius: 24px; background: var(--green); text-align: center; }
@@ -165,6 +179,11 @@ details p { margin-bottom: 20px; max-width: 66ch; color: var(--muted); }
 .soon .lead { margin: 22px 0 28px; font-weight: 500; }
 .soon .address { margin-top: 14px; font-weight: 500; overflow-wrap: anywhere; }
 
+/* Home: the community */
+.community { align-items: center; }
+.community img { flex: 0 1 380px; width: 100%; max-width: 380px; height: auto; margin-inline: auto; }
+.community .lead { margin: 20px 0 28px; font-weight: 500; }
+
 /* Terms and privacy */
 .page { padding-block: clamp(36px, 5vw, 72px) clamp(56px, 8vw, 108px); }
 .page h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.02; }
@@ -198,6 +217,8 @@ footer a:hover { color: #fff; }
   .hero-picture .day { left: 16px; }
 }
 @media (max-width: 900px) {
+  .choice { grid-template-columns: minmax(0, 1fr); }
+  .choice > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; }
   .shops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow { grid-template-columns: minmax(0, 1fr); gap: 60px; }
   .sold::after { left: 50%; top: calc(100% + 14px); border: 22px solid transparent; border-top: 28px solid var(--green); border-bottom: 0; transform: translateX(-50%); }
@@ -210,6 +231,10 @@ footer a:hover { color: #fff; }
   .band { padding-block: 48px; }
   .parts li { font-size: 15px; line-height: 1.2; }
   .parts strong { font-size: 19px; }
+  .choice { gap: 16px; margin-top: 28px; }
+  .choice > div, .choice > .ours { grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 16px; padding: 20px 16px; }
+  .choice ul { margin-top: 8px; font-size: 17px; }
+  .targets img, .community img { flex-basis: 100%; max-width: 260px; }
   .flow { margin-top: 28px; }
   .sold { padding: 20px; }
   .sold img { max-width: 230px; margin-bottom: 8px; }
