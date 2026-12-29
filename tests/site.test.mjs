@@ -115,3 +115,13 @@ test('the home page stays short: what is seen without opening a question', () =>
   const words = main.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length
   assert.ok(words <= 340, `${words} words`)
 })
+
+// The owner asked on 2026-12-29 for both portals to be there and left as coming soon (docs/pages.md).
+test('the supplier and partner portals say coming soon and offer nothing to sign up for', () => {
+  for (const path of ['/suppliers', '/partners']) {
+    const main = html[pageAt(path)].match(/<main[^>]*>([\s\S]*)<\/main>/)[1]
+    assert.match(main, /Coming soon/, path)
+    assert.doesNotMatch(main, /href="https:/, path)
+    for (const [name, text] of Object.entries(html)) assert.ok(text.includes(`href="${path}"`), `${name}: no link to ${path}`)
+  }
+})

@@ -3,6 +3,8 @@
 | Page | Address | For |
 |:--|:--|:--|
 | Home | `/` | What Thaluwe is, who it is for, the price and the way to a trial |
+| Supplier portal | `/suppliers` | **Coming soon.** For businesses that supply shops. Nothing to sign in to yet |
+| Partner portal | `/partners` | **Coming soon.** For people who bring shops to Thaluwe. Nothing to sign in to yet |
 | Terms of use | `/terms` | **Draft.** Sign-up will ask owners to accept it |
 | Privacy notice | `/privacy` | **Draft.** Sign-up will ask owners to read it |
 | Not found | `/404` | Any address that does not exist |
@@ -22,6 +24,7 @@ The design is [Thaluwe website design](https://claude.ai/artifact/UmrYQwMB26yn8j
 - 27 December: no Help on the public site. It lives in Admin and in the till, where it can be searched
   (`src/features/help/content` in thaluwe-admin-web and thaluwe-pos-web).
 - 27 December: less text and more pictures on Home, so people don't get lost in it.
+- 29 December: a page each for the supplier portal and the partner portal, left as "Coming soon". No date, fee or commission on them.
 - Contact is by email only. The address reads "Sasolburg, Free State, 1949".
 
 ## Where the facts come from
