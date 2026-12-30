@@ -113,15 +113,23 @@ test('the domain hosting sends the same security headers as Azure', () => {
 test('the home page stays short: what is seen without opening a question', () => {
   const main = html['index.html'].match(/<main[^>]*>([\s\S]*)<\/main>/)[1].replace(/<\/summary>[\s\S]*?<\/details>/g, ' ')
   const words = main.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length
-  assert.ok(words <= 420, `${words} words`)
+  assert.ok(words <= 450, `${words} words`)
 })
 
-// The owner asked on 2026-12-29 for both portals to be there and left as coming soon (docs/pages.md).
-test('the supplier and partner portals say coming soon and offer nothing to sign up for', () => {
-  for (const path of ['/suppliers', '/partners']) {
-    const main = html[pageAt(path)].match(/<main[^>]*>([\s\S]*)<\/main>/)[1]
-    assert.match(main, /Coming soon/, path)
-    assert.doesNotMatch(main, /href="https:/, path)
-    for (const [name, text] of Object.entries(html)) assert.ok(text.includes(`href="${path}"`), `${name}: no link to ${path}`)
+const mainOf = (path) => html[pageAt(path)].match(/<main[^>]*>([\s\S]*)<\/main>/)[1]
+
+// The owner asked on 2026-12-29 for the supplier portal to be there and left as coming soon (docs/pages.md).
+test('the supplier portal says coming soon and offers nothing to sign up for', () => {
+  assert.match(mainOf('/suppliers'), /Coming soon/)
+  assert.doesNotMatch(mainOf('/suppliers'), /href="https:/)
+  for (const [name, text] of Object.entries(html)) assert.ok(text.includes('href="/suppliers"'), `${name}: no link to it`)
+})
+
+// The owner asked on 2026-12-30 for "be a reseller". The commission is not set, so no page may name one.
+test('Home and the partners page lead to the reseller sign-up and name no percentage', () => {
+  for (const path of ['/', '/partners']) {
+    assert.ok(mainOf(path).includes(`href="${site.reseller}"`), path)
+    assert.doesNotMatch(mainOf(path), /\d ?%/, path)
   }
+  for (const [name, text] of Object.entries(html)) assert.ok(text.includes('href="/partners"'), `${name}: no link to it`)
 })

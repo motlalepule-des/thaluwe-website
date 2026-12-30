@@ -18,8 +18,9 @@ The website has no feature in the hub's catalogue yet, so its cases use the pref
 | WEB-UNIT-009 | The home page is under 500 KB on a phone |
 | WEB-UNIT-012 | Wherever the price is shown, so are the Pilot plan’s dates and the next plan’s price |
 | WEB-UNIT-011 | The domain hosting sends the same security headers as Azure |
-| WEB-UNIT-013 | Home stays under 420 visible words |
-| WEB-UNIT-014 | The supplier and partner portal pages say "Coming soon", are linked from every page, and offer no sign-up of their own |
+| WEB-UNIT-013 | Home stays under 450 visible words |
+| WEB-UNIT-014 | The supplier portal page says "Coming soon", is linked from every page, and offers no sign-up of its own |
+| WEB-UNIT-015 | Home and `/partners` lead to the reseller sign-up, every page links to `/partners`, and no percentage is named |
 
 ## By hand, before a release
 
@@ -35,4 +36,5 @@ The website has no feature in the hub's catalogue yet, so its cases use the pref
 | WEB-UI-008 | Release to the domain with an extra file in the web folder | The file is still there afterwards |
 | WEB-UI-009 | Open Home at 320, 390 and 1280 pixels wide and scroll to the end | Every drawing shows, and the kota's five layers line up with their names |
 | WEB-UI-011 | At the bottom of Home, tap **Follow us on Facebook** | The Thaluwe page opens on Facebook |
-| WEB-UI-010 | Open `/suppliers` and `/partners` from the bottom of Home, then tap **Email us to hear when it opens** | Each says "Coming soon" with its drawing, and an email to us opens with the portal as its subject |
+| WEB-UI-010 | Open `/suppliers` from the bottom of Home, then tap **Email us to hear when it opens** | It says "Coming soon" with its drawing, and an email to us opens with the portal as its subject |
+| WEB-UI-012 | On Home and on `/partners`, tap **Sign up as a reseller** | The reseller sign-up form opens in Admin |

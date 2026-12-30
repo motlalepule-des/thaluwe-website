@@ -4,7 +4,7 @@
 |:--|:--|:--|
 | Home | `/` | What Thaluwe is, who it is for, the price and the way to a trial |
 | Supplier portal | `/suppliers` | **Coming soon.** For businesses that supply shops. Nothing to sign in to yet |
-| Partner portal | `/partners` | **Coming soon.** For people who bring shops to Thaluwe. Nothing to sign in to yet |
+| Become a reseller | `/partners` | For people who bring shops to Thaluwe. Leads to the reseller sign-up in Admin |
 | Terms of use | `/terms` | **Draft.** Sign-up will ask owners to accept it |
 | Privacy notice | `/privacy` | **Draft.** Sign-up will ask owners to read it |
 | Not found | `/404` | Any address that does not exist |
@@ -28,6 +28,8 @@ The design is [Thaluwe website design](https://claude.ai/artifact/UmrYQwMB26yn8j
 - 29 December: Home asks "Do you want a POS, or help to run your business?" right after the first screen, then
   "As the owner, know your targets" (sales targets, `RPT-017`, open in Admin). The word limit went from 340 to 420 for these and the community.
 - 29 December: Home ends with "Be part of the Thaluwe community", which leads to the Facebook page.
+- 30 December: "Become a reseller" is on Home and replaces the partner portal's "Coming soon" page, because reseller sign-up is open
+  in Admin (`RSL-008`). The word limit went to 450 for it. No commission percentage on the site until the owner has set one.
 - Contact is by email only. The address reads "Sasolburg, Free State, 1949".
 
 ## Where the facts come from
